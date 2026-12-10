@@ -7,6 +7,7 @@
   <title>Auditoría normativa · Costa Rica</title>
   <link rel="stylesheet" href="estilos.css">
   <script defer src="datos.js"></script>
+  <script defer src="datos-ampliados.js"></script>
   <script defer src="motor.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -57,6 +58,7 @@
             <h2 id="titulo-proceso">De la cita a la evidencia</h2>
             <p id="alcance-metodo" class="dato-muestra"></p>
           </div>
+          <p id="avance-metodo" class="ayuda"></p>
           <ol class="pasos-auditoria">
             <li>
               <strong>Localizar la cita</strong>
@@ -123,7 +125,7 @@
           <section class="panel explicacion">
             <h2>Qué queda para revisión jurídica</h2>
             <p>Las fuentes sostienen los hechos que entran al cálculo. Lee el fragmento y la fuente antes de interpretar una alerta. Comprueba los transitorios, los efectos retroactivos y el alcance de los fallos cuando apliquen al expediente.</p>
-            <p>Los hitos de la Sala se muestran en la fecha de cada resolución. La cobertura se limita a los fragmentos y versiones de la muestra.</p>
+            <p>El corte ampliado examina la Ley 9986 y su reglamento y consulta leyes relacionadas como destino. Para fechas anteriores, la auditoría usa las versiones de la muestra histórica inicial.</p>
             <button type="button" class="enlace-fila enlace-contextual" data-view="fuentes">Consultar las fuentes de la muestra <span aria-hidden="true">→</span></button>
           </section>
           <section class="panel explicacion">
@@ -161,15 +163,26 @@
         </div>
         <div class="hitos" id="hitos" role="group" aria-label="Hitos de la muestra"></div>
         <p class="ayuda" id="ayuda-fecha">La fecha de consulta determina la versión y el estado que usa el cálculo.</p>
+        <p id="alcance-consulta" class="alcance-consulta" role="status"></p>
         <p id="error-fecha" class="error" role="status" hidden></p>
       </section>
 
       <section id="auditoria" aria-label="Resultados de auditoría" hidden>
         <div id="metricas" class="metricas" role="group" aria-label="Filtrar las remisiones por resultado"></div>
+        <section class="panel cobertura-lectura" aria-labelledby="titulo-cobertura">
+          <div>
+            <h2 id="titulo-cobertura">Cobertura de los destinos citados</h2>
+            <p id="detalle-cobertura"></p>
+          </div>
+          <div class="medidor-cobertura">
+            <strong id="porcentaje-cobertura"></strong>
+            <progress id="cobertura" max="1" value="0" aria-label="Fracción con estado documentado"></progress>
+          </div>
+        </section>
         <details class="panel guia-contextual">
           <summary>Cómo leer la tabla</summary>
           <p>El <strong>origen</strong> es el artículo que hace la cita. El <strong>destino</strong> es la norma o el artículo citado. Una fila puede reunir varias menciones al mismo destino.</p>
-          <p>Selecciona un origen para ver el texto y sus fuentes. Las tarjetas de arriba filtran la tabla por resultado.</p>
+          <p>Selecciona un origen para ver el texto y sus fuentes. Las tarjetas de arriba filtran por resultado y el selector acota la búsqueda por norma de origen.</p>
           <button type="button" class="enlace-fila enlace-contextual" data-view="glosario">Ver qué significa cada resultado <span aria-hidden="true">→</span></button>
         </details>
         <div class="mesa">
@@ -179,10 +192,14 @@
                 <h2 id="titulo-resultados">Remisiones detectadas</h2>
                 <p id="conteo" role="status"></p>
               </div>
-              <div class="busqueda">
-                <label class="sr" for="busqueda">Buscar por ley o artículo</label>
-                <span aria-hidden="true"></span>
-                <input type="search" id="busqueda" placeholder="Buscar ley o artículo">
+              <div class="controles-resultados">
+                <label class="sr" for="filtro-origen">Norma de origen</label>
+                <select id="filtro-origen"></select>
+                <div class="busqueda">
+                  <label class="sr" for="busqueda">Buscar por ley o artículo</label>
+                  <span aria-hidden="true"></span>
+                  <input type="search" id="busqueda" placeholder="Buscar ley o artículo">
+                </div>
               </div>
             </div>
             <div class="tabla">
@@ -192,6 +209,11 @@
               </table>
             </div>
             <p id="sin-resultados" class="vacio" hidden></p>
+            <div class="paginacion" id="paginacion-remisiones" aria-label="Páginas de remisiones" hidden>
+              <button type="button" id="remisiones-anterior" class="boton secundario" aria-label="Página anterior de remisiones">Anterior</button>
+              <p id="remisiones-pagina" role="status"></p>
+              <button type="button" id="remisiones-siguiente" class="boton secundario" aria-label="Página siguiente de remisiones">Siguiente</button>
+            </div>
           </section>
           <section id="evidencia" class="panel evidencia" aria-labelledby="titulo-evidencia"></section>
         </div>
@@ -202,7 +224,9 @@
           <section class="panel escenario">
             <h2 id="titulo-escenario">Escenario hipotético</h2>
             <p>El simulador compara la situación documentada con la retirada hipotética de una norma o un artículo en la fecha de consulta.</p>
-            <label for="objetivo">¿Qué disposición se derogaría?</label>
+            <label for="objetivo-norma">Norma que se modificaría</label>
+            <select id="objetivo-norma"></select>
+            <label for="objetivo">Norma completa o artículo a derogar</label>
             <select id="objetivo" aria-describedby="ayuda-objetivo"></select>
             <p id="ayuda-objetivo" class="ayuda">El impacto se actualiza al elegir el destino. Con una norma completa se retiran también sus artículos incluidos en la muestra.</p>
             <p id="nombre-objetivo" class="ayuda"></p>
@@ -223,6 +247,11 @@
             </table>
           </div>
           <p id="sin-impacto" class="vacio" hidden></p>
+          <div class="paginacion" id="paginacion-impacto" aria-label="Páginas de impacto" hidden>
+            <button type="button" id="impacto-anterior" class="boton secundario" aria-label="Página anterior de impacto">Anterior</button>
+            <p id="impacto-pagina" role="status"></p>
+            <button type="button" id="impacto-siguiente" class="boton secundario" aria-label="Página siguiente de impacto">Siguiente</button>
+          </div>
         </section>
       </section>
 
@@ -254,8 +283,8 @@
         <div class="lectura">
           <section class="panel explicacion">
             <h2>Qué comprueba</h2>
-            <p>Extrae remisiones de fragmentos seleccionados y contrasta la situación documentada del destino en la fecha consultada. Coteja fechas explícitas cuando puede vincularlas con una norma de la muestra.</p>
-            <p>Los resultados cubren números de artículo. Los incisos citados se conservan en la evidencia para revisión.</p>
+            <p>Extrae remisiones explícitas del articulado numerado de la Ley 9986 y su reglamento al corte del 13 de octubre de 2026. Las normas relacionadas aportan destinos y la muestra inicial aporta los casos históricos del ICE.</p>
+            <p>La comprobación llega al artículo, incluidos numerales como 22 bis. Los incisos citados se conservan en la evidencia. Las notas editoriales y los artículos de reforma y derogatoria se tratan como contexto.</p>
           </section>
           <section class="panel explicacion">
             <h2>Cómo leer las fechas</h2>
@@ -270,7 +299,7 @@
           </section>
         </div>
         <section class="panel fuentes-lista">
-          <div class="panel-cabecera"><div><h2 id="titulo-corpus">Normas en la muestra</h2><p>Instantánea consolidada y versiones archivadas por artículo.</p></div></div>
+          <div class="panel-cabecera"><div><h2 id="titulo-corpus">Normas al corte ampliado</h2><p>Textos consolidados y versiones archivadas para los artículos indexados.</p></div></div>
           <ul id="normas"></ul>
           <div class="repositorios">
             <a href="https://github.com/LawCodex/cr" target="_blank" rel="noopener noreferrer">LawCodex/cr <span aria-hidden="true">↗</span></a>

@@ -137,6 +137,7 @@ h1 { font: 500 clamp(2.1rem, 3.1vw, 3.2rem)/1.12 Georgia, "Times New Roman", ser
 .flecha-ejemplo { color: #335781; text-align: center; font-size: .71rem; }
 .flecha-ejemplo > span { display: block; font-size: 1.3rem; line-height: 1.1; color: var(--azul); }
 .origenes-ejemplo { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.otros-origenes { padding-inline: 5px; color: var(--suave); font-size: .73rem; }
 .lectura-ejemplo { color: var(--suave); font-size: .84rem; margin: 9px 0 11px; line-height: 1.44; }
 .lectura-ejemplo strong { color: var(--tinta); }
 .ejemplo .accion { margin-top: auto; }
@@ -190,6 +191,7 @@ input, select { padding: 8px 9px; background: white; color: var(--tinta); border
 .hito span { color: var(--suave); font-size: .72rem; margin-bottom: 3px; white-space: nowrap; }
 .hito strong { font-size: .78rem; line-height: 1.25; }
 .error { color: var(--rojo); font-size: .8rem; margin-top: 10px; }
+.alcance-consulta { margin-top: 4px; color: #324e76; font-weight: 650; font-size: .79rem; }
 
 .metricas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 17px; }
 .metrica { text-align: left; padding: 12px 15px 14px; border-radius: 11px; color: var(--tinta); }
@@ -201,9 +203,23 @@ input, select { padding: 8px 9px; background: white; color: var(--tinta); border
 [data-filter="vigente"] .metrica-label::before { background: #228154; }
 [data-filter="revisar"] .metrica-label::before { background: #b96800; }
 [data-filter="sin-cobertura"] .metrica-label::before { background: #718199; }
+.cobertura-lectura {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 9px 16px; margin: 0 0 14px; padding: 12px 15px;
+}
+.cobertura-lectura p { color: var(--suave); font-size: .83rem; margin-top: 4px; }
+.medidor-cobertura { display: grid; grid-template-columns: auto minmax(65px, 120px); gap: 9px; align-items: center; }
+.medidor-cobertura strong { color: #234675; font-size: .98rem; font-variant-numeric: tabular-nums; }
+.medidor-cobertura progress { width: 100%; height: 8px; border: 0; border-radius: 6px; overflow: hidden; background: #e4ebf6; }
+.medidor-cobertura progress::-webkit-progress-bar { background: #e4ebf6; }
+.medidor-cobertura progress::-webkit-progress-value { background: #376ec6; }
+.medidor-cobertura progress::-moz-progress-bar { background: #376ec6; }
 .mesa { display: grid; grid-template-columns: minmax(0, 1.67fr) minmax(0, 1fr); align-items: start; gap: 15px; }
 .panel-cabecera { padding: 16px 17px 13px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .panel-cabecera p { margin-top: 3px; font-size: .8rem; color: var(--suave); }
+.resultados .panel-cabecera { flex-wrap: wrap; }
+.controles-resultados { display: flex; flex: 1 1 250px; justify-content: end; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.controles-resultados select { min-width: 0; max-width: 100%; font-size: .8rem; }
 .busqueda { position: relative; flex: 0 1 190px; min-width: 125px; }
 .busqueda input { width: 100%; padding-left: 31px; font-size: .8rem; }
 .busqueda span {
@@ -237,6 +253,13 @@ tr.seleccionada td:first-child { box-shadow: inset 3px 0 0 #376dcd; }
 .estado-excepcion, .estado-reconducida, .estado-revisar { color: var(--ambar); background: var(--ambar-fondo); }
 .estado-derogado, .estado-sin-vigencia, .estado-impacto { color: var(--rojo); background: var(--rojo-fondo); }
 .vacio { padding: 20px 17px; font-size: .9rem; color: var(--suave); }
+.paginacion {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  padding: 10px 14px; gap: 6px; border-top: 1px solid var(--linea);
+}
+.paginacion .boton { min-height: 33px; padding: 6px 9px; }
+.paginacion .boton:disabled { color: #61718a; cursor: default; background: #f2f5fa; border-color: var(--linea); }
+.paginacion p { color: var(--suave); font-size: .79rem; }
 
 .evidencia { padding: 16px 17px 17px; min-height: 156px; }
 .evidencia > h2 { margin-bottom: 7px; }
@@ -350,6 +373,7 @@ details blockquote, details p { margin-top: 6px; }
   .metrica { padding: 10px 12px; }
   .mesa, .simulacion-grid, .lectura { grid-template-columns: 1fr; }
   .panel-cabecera { flex-wrap: wrap; padding-left: 11px; padding-right: 11px; }
+  .controles-resultados { justify-content: start; }
   th:first-child, td:first-child { padding-left: 11px; }
   th:last-child, td:last-child { padding-right: 8px; }
   .meta-fila { overflow-wrap: anywhere; }

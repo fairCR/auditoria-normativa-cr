@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const { spawnSync } = require("node:child_process");
 const { join } = require("node:path");
 const corpus = require("./datos.js");
+const indice = require("./datos-ampliados.js");
 const motor = require("./motor.js");
 const modelo = motor.preparar(corpus);
 const consulta = (dia) => new Map(motor.auditar(modelo, dia).map((f) => [f.id, f]));
@@ -57,6 +58,33 @@ assert.deepEqual(ley.impactadas.map((f) => f.id), [
 ]);
 assert.equal(ley.excluidas.length, 5);
 console.log("Casos documentales, límites temporales y simulaciones verificados.");
+
+const ampliado = motor.preparar(motor.ampliar(corpus, indice));
+const remisiones = motor.auditar(ampliado, corpus.cutoff);
+const porId = new Map(remisiones.map((f) => [f.id, f]));
+assert.equal(remisiones.length, 362);
+assert.deepEqual(motor.cobertura(ampliado, corpus.cutoff, remisiones), {
+  normas: 18, articulosIndexados: 487, origenes: 456, resueltas: 344,
+  faltantes: { norma: 18, articulo: 0, estado: 0 }
+});
+assert.throws(() => motor.auditar(ampliado, "2026-10-12"), RangeError);
+assert.equal(porId.get(supletoriedad).resultado, "reconducida");
+assert.equal(porId.get(umbrales).resultado, "excepcion");
+for (const n of [99, 100]) {
+  const fila = porId.get("ley-9986:128>ley-6227:" + n);
+  assert.equal(fila.resultado, "vigente");
+  assert.match(fila.estadoDestino.fuente.url, /LawCodex\/cr\/blob\/.+ley-6227-id13231\.md#L\d+$/);
+}
+assert.equal(porId.get("ley-9986:128>ley-9986:22 bis").resultado, "vigente");
+assert.equal(porId.get("decreto-43808:18>ley-7558:48").resultado, "vigente");
+assert.equal(porId.get("ley-9986:37>ley-10524:4"), undefined, "Una nota editorial no se audita como remisión");
+assert.equal(ampliado.direcciones.get("decreto-43808:69").article.versions[0].status, "derogado");
+assert.equal(remisiones.some((f) => ["ley-9986:134", "ley-9986:135", "decreto-43808:69"].includes(f.origen.key)), false);
+assert.deepEqual(motor.simular(ampliado, corpus.cutoff, "ley-9986:1", remisiones).impactadas.map((f) => f.id), [
+  "ley-9986:36>ley-9986:1", "ley-9986:128>ley-9986:1",
+  "decreto-43808:1>ley-9986:1", "decreto-43808:25>ley-9986:1"
+]);
+console.log("Cobertura ampliada, citas con bis, exclusión de notas y escenario de mayor volumen verificados.");
 
 if (process.argv.includes("--solo-js")) process.exit(0);
 

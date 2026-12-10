@@ -3,12 +3,16 @@
 
   const corpus = globalThis.corpusNormativo;
   const motor = globalThis.motorNormativo;
-  const modelo = motor.preparar(corpus);
+  const modeloHistorico = motor.preparar(corpus);
+  const modeloAmpliado = motor.preparar(motor.ampliar(corpus, globalThis.indiceAmpliado));
+  const resultadosCorte = motor.auditar(modeloAmpliado, corpus.cutoff);
+  const tamPagina = 25;
   const $ = (id) => document.getElementById(id);
   const storageKey = "auditoria-cr:" + corpus.id + ":revisiones";
   const fechaCorta = new Intl.DateTimeFormat("es-CR", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
   });
+  const porcentaje = new Intl.NumberFormat("es-CR", { style: "percent", maximumFractionDigits: 1 });
   const vista = {
     metodologia: ["Cómo funciona la auditoría", "Una ley puede citar a otra. El prototipo sigue esa cita, comprueba el estado del destino en una fecha y muestra la evidencia para revisarla."],
     auditoria: ["Auditoría de remisiones", "Elige una fecha y abre una cita para verificar qué dice el texto y de dónde sale el resultado."],
@@ -30,9 +34,13 @@
     vigente: "La muestra documenta la existencia y vigencia del destino en la fecha seleccionada.",
     derogado: "La muestra registra la derogatoria del destino a esa fecha. Corresponde revisar si existe una salvedad aplicable.",
     "sin-vigencia": "La entrada en vigor registrada para el destino es posterior a la fecha seleccionada.",
-    "sin-cobertura": "La muestra carece de datos de vigencia para este destino.",
     excepcion: "La fuente registra una vigencia específica para esta remisión.",
     reconducida: "La cita conserva el número de la ley derogada."
+  };
+  const coberturaPendiente = {
+    norma: ["Norma fuera del índice", "La norma citada está fuera del índice de esta consulta."],
+    articulo: ["Artículo fuera del índice", "La norma está indexada. Falta documentar el artículo citado."],
+    estado: ["Estado por documentar", "El artículo aparece en la muestra. Sus fuentes requieren revisión para establecer el estado."]
   };
   const metricas = [
     ["todas", "Remisiones detectadas"],
@@ -40,14 +48,14 @@
     ["revisar", "Para revisión"],
     ["sin-cobertura", "Sin cobertura"]
   ];
-  const modo = { numerica: "Cita con número de ley", interna: "Remisión interna explícita", denominacion: "Denominación identificada" };
+  const modo = { numerica: "Cita con identificador numérico", interna: "Remisión interna explícita", denominacion: "Denominación identificada" };
   const prioridad = { revisar: 0, vigente: 1, "sin-cobertura": 2 };
   const remisionEjemplo = "ley-8660:22>ley-7494:27";
   const objetivoEjemplo = "ley-9986:1";
   const state = {
     fecha: corpus.cutoff, pagina: "metodologia", filtro: "todas", elegida: null,
     objetivo: objetivoEjemplo, resultados: [], revisadas: cargarRevisiones(),
-    fechaEjemplo: "2024-08-07", escenarioEjemplo: "documentado"
+    fechaEjemplo: "2024-08-07", escenarioEjemplo: "documentado", paginas: { remisiones: 1, impacto: 1 }
   };
 
   function cargarRevisiones() {
@@ -81,8 +89,13 @@
     return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
-  function claveRevision(fila) {
-    return state.fecha + "/" + fila.id;
+  function modeloPara(fecha) {
+    return fecha === corpus.cutoff ? modeloAmpliado : modeloHistorico;
+  }
+
+  function claveRevision(id) {
+    const ambito = state.fecha === corpus.cutoff ? modeloAmpliado.corpus.id + "/" : "";
+    return ambito + state.fecha + "/" + id;
   }
 
   function etiquetaFila(fila) {
@@ -105,7 +118,7 @@
   }
 
   function renderEjemploFecha() {
-    const fila = motor.auditar(modelo, state.fechaEjemplo).find((f) => f.id === remisionEjemplo);
+    const fila = motor.auditar(modeloHistorico, state.fechaEjemplo).find((f) => f.id === remisionEjemplo);
     botones($("fechas-ejemplo"), "data-ejemplo-fecha", state.fechaEjemplo);
     $("diagrama-fecha").innerHTML = nodoEjemplo("Origen", fila.origen.label) + flechaEjemplo("Cita") +
       nodoEjemplo("Destino citado", fila.targetLabel, fila.resultado);
@@ -114,16 +127,17 @@
   }
 
   function renderEjemploImpacto() {
-    const { objetivo, impactadas } = motor.simular(modelo, corpus.cutoff, objetivoEjemplo);
+    const { objetivo, impactadas } = motor.simular(modeloAmpliado, corpus.cutoff, objetivoEjemplo, resultadosCorte);
     const origenes = [...new Set(impactadas.map((f) => f.origen.label))];
     const hipotetico = state.escenarioEjemplo === "hipotetico";
     botones($("estados-ejemplo"), "data-ejemplo-escenario", state.escenarioEjemplo);
     $("diagrama-impacto").innerHTML = '<ul class="origenes-ejemplo" aria-label="Artículos que citan">' +
-      origenes.map((nombre) => '<li>' + nodoEjemplo("", nombre) + '</li>').join("") + '</ul>' +
+      origenes.slice(0, 2).map((nombre) => '<li>' + nodoEjemplo("", nombre) + '</li>').join("") +
+      (origenes.length > 2 ? '<li class="otros-origenes">y ' + (origenes.length - 2) + ' más</li>' : '') + '</ul>' +
       flechaEjemplo("Citan") + nodoEjemplo("Destino", objetivo.label, hipotetico ? "impacto" : "vigente");
     $("lectura-impacto").textContent = hipotetico
       ? "En este supuesto, quedarían para revisión " + impactadas.length + " remisiones de artículos que seguirían vigentes."
-      : "El destino figura vigente en el corte del " + fechaLegible(corpus.cutoff) + ".";
+      : "El destino figura vigente y recibe " + impactadas.length + " remisiones directas en el corte ampliado.";
   }
 
   function renderGuia() {
@@ -162,6 +176,33 @@
     botones($("metricas"), "data-filter", state.filtro);
   }
 
+  function actualizarCobertura(modelo) {
+    const { normas, origenes, resueltas, faltantes } = motor.cobertura(modelo, state.fecha, state.resultados);
+    const rotulo = modelo === modeloAmpliado ? "Corte ampliado" : "Muestra histórica";
+    $("alcance-consulta").textContent = rotulo + " · " + normas + " normas indexadas · " + origenes + " artículos de origen examinados";
+    const total = state.resultados.length;
+    const pendientes = Object.entries(faltantes).filter(([, cantidad]) => cantidad > 0)
+      .map(([motivo, cantidad]) => coberturaPendiente[motivo][0].toLowerCase() + " (" + cantidad + ")");
+    $("detalle-cobertura").textContent = resueltas + " de " + total + " remisiones con estado documentado." +
+      (pendientes.length ? " Falta cobertura por " + pendientes.join(", ") + "." : "");
+    $("porcentaje-cobertura").textContent = total ? porcentaje.format(resueltas / total) : "—";
+    $("cobertura").max = total || 1;
+    $("cobertura").value = resueltas;
+  }
+
+  function paginar(tipo, filas) {
+    const total = Math.max(1, Math.ceil(filas.length / tamPagina));
+    const pagina = Math.min(Math.max(1, state.paginas[tipo]), total);
+    state.paginas[tipo] = pagina;
+    const i = (pagina - 1) * tamPagina;
+    const visibles = filas.slice(i, i + tamPagina);
+    $("paginacion-" + tipo).hidden = total === 1;
+    $(tipo + "-pagina").textContent = "Página " + pagina + " de " + total;
+    $(tipo + "-anterior").disabled = pagina === 1;
+    $(tipo + "-siguiente").disabled = pagina === total;
+    return { visibles, inicio: i + 1, fin: i + visibles.length };
+  }
+
   function fragmento(m) {
     const marca = '<mark>' + html(m.evidencia) + '</mark>';
     return '<blockquote>' + html(m.fragmento.slice(0, m.inicio)) + marca +
@@ -198,18 +239,18 @@
     const alcance = notaDestino ? '<div class="constancia"><h3>Alcance del destino</h3><p>' + html(notaDestino) + '</p></div>' : "";
     const contextoHtml = contexto ? '<div class="constancia"><h3>Contexto documentado</h3><p>' + html(contexto.note) + '</p></div>' : "";
     const enlaces = [
-      { title: "Versión del texto de origen · Lexifina", url: version.source.url },
+      version.source,
       { title: "Fuente oficial del origen · SINALEVI", url: origen.norma.official }
     ];
     if (fila.targetOfficial) enlaces.push({ title: "Fuente oficial del destino · SINALEVI", url: fila.targetOfficial });
     if (estadoDestino.fuente) enlaces.push(estadoDestino.fuente);
     if (contexto) enlaces.push(...contexto.sources);
     const unicos = [...new Map(enlaces.map((fuente) => [fuente.url, fuente])).values()];
-    const revisada = state.revisadas.has(claveRevision(fila));
+    const revisada = state.revisadas.has(claveRevision(fila.id));
     panel.innerHTML = cabecera +
       '<div class="ruta"><strong>' + html(origen.label) + '</strong><span aria-hidden="true">→</span>' + html(fila.targetLabel) + '</div>' +
       estadoChip(etiquetaFila(fila)) +
-      '<p class="diagnostico">' + html(diagnosticos[fila.resultado]) + '</p>' +
+      '<p class="diagnostico">' + html(coberturaPendiente[fila.faltaCobertura]?.[1] ?? diagnosticos[fila.resultado]) + '</p>' +
       '<div class="evidencia-texto"><h3>Fragmento de origen</h3>' + fragmento(menciones[0]) + otras +
       '<p class="ayuda">' + html(modoCita + "." + inciso) + '</p></div>' +
       contextoHtml + alcance + fila.fechas.map((f) => evidenciaFecha(f, fila)).join("") +
@@ -221,18 +262,28 @@
       (revisada ? "Reabrir" : "Marcar revisada") + '</button></div>';
   }
 
-  function renderResultados() {
+  function renderResultados(mostrarElegida = false) {
     const terminos = aplanar($("busqueda").value).trim().split(/\s+/).filter(Boolean);
+    const norma = $("filtro-origen").value;
     const filas = state.resultados.filter((f) => {
+      if (norma && f.origen.norma.id !== norma) return false;
+      if (state.filtro !== "todas" && motor.grupo(f) !== state.filtro) return false;
       const texto = aplanar([f.origen.label, f.origen.title, f.origen.norma.title, f.targetLabel,
         f.destino?.title, f.destino?.norma.title, etiquetas[etiquetaFila(f)]].join(" "));
-      return (state.filtro === "todas" || motor.grupo(f) === state.filtro) && terminos.every((t) => texto.includes(t));
+      const numeros = new Set(texto.match(/\d+/g));
+      return terminos.every((t) => /^\d+$/.test(t) ? numeros.has(t) : texto.includes(t));
     });
-    if (!filas.some((f) => f.id === state.elegida)) state.elegida = filas[0]?.id ?? null;
-    $("conteo").textContent = filas.length + " de " + state.resultados.length + " remisiones";
-    $("filas").innerHTML = filas.map((f) => {
+    if (mostrarElegida) {
+      const posicion = filas.findIndex((f) => f.id === state.elegida);
+      if (posicion >= 0) state.paginas.remisiones = Math.floor(posicion / tamPagina) + 1;
+    }
+    const { visibles, inicio, fin } = paginar("remisiones", filas);
+    if (!visibles.some((f) => f.id === state.elegida)) state.elegida = visibles[0]?.id ?? null;
+    $("conteo").textContent = filas.length > tamPagina ? inicio + "–" + fin + " de " + filas.length + " remisiones" :
+      filas.length + " de " + state.resultados.length + " remisiones";
+    $("filas").innerHTML = visibles.map((f) => {
       const seleccion = f.id === state.elegida;
-      const revisada = state.revisadas.has(claveRevision(f));
+      const revisada = state.revisadas.has(claveRevision(f.id));
       return '<tr' + (seleccion ? ' class="seleccionada"' : '') + '><td>' +
         '<button type="button" class="enlace-fila" data-fila="' + html(f.id) + '" aria-label="' +
         html("Evidencia de " + f.origen.label + " a " + f.targetLabel) +
@@ -245,17 +296,25 @@
     $("sin-resultados").textContent = state.resultados.length
       ? "Sin coincidencias con la búsqueda y el filtro actual."
       : "La muestra registra cero remisiones de orígenes vigentes en esta fecha.";
-    renderEvidencia(filas.find((f) => f.id === state.elegida));
+    renderEvidencia(visibles.find((f) => f.id === state.elegida));
   }
 
   function renderSimulacion() {
+    const modelo = modeloPara(state.fecha);
     const opciones = motor.objetivos(modelo, state.fecha);
     if (!opciones.some((d) => d.key === state.objetivo)) state.objetivo = opciones[0]?.key ?? "";
-    $("objetivo").innerHTML = opciones.map((d) => '<option value="' + html(d.key) + '">' +
-      html(d.article ? d.label : d.label + " · norma completa") + '</option>').join("");
+    const norma = modelo.direcciones.get(state.objetivo)?.norma.id;
+    $("objetivo-norma").innerHTML = opciones.filter((d) => !d.article)
+      .map((d) => '<option value="' + html(d.key) + '">' + html(d.label) + '</option>').join("");
+    $("objetivo-norma").value = norma ?? "";
+    $("objetivo-norma").disabled = !opciones.length;
+    $("objetivo").innerHTML = opciones.filter((d) => d.norma.id === norma)
+      .map((d) => '<option value="' + html(d.key) + '">' +
+        html(d.article ? d.article.n + " · " + d.title : "Norma completa") + '</option>').join("");
     $("objetivo").value = state.objetivo;
     $("objetivo").disabled = !opciones.length;
     const escenario = state.objetivo ? motor.simular(modelo, state.fecha, state.objetivo, state.resultados) : null;
+    const pagina = paginar("impacto", escenario?.impactadas ?? []);
     if (!escenario) {
       $("nombre-objetivo").textContent = "La muestra carece de objetivos vigentes en esta fecha.";
       $("conteo-impacto").textContent = "";
@@ -270,7 +329,7 @@
         new Set(impactadas.map((f) => f.origen.key)).size + '</strong><span>Artículos de origen</span></div>' +
         '<span class="flecha" aria-hidden="true">→</span><div class="flujo-nodo"><strong>' +
         html(objetivo.label) + '</strong><span>Objetivo de la derogación</span></div>';
-      $("filas-impacto").innerHTML = impactadas.map((f) => '<tr><td>' +
+      $("filas-impacto").innerHTML = pagina.visibles.map((f) => '<tr><td>' +
         '<button type="button" class="enlace-fila" data-inspeccionar="' + html(f.id) + '">' + html(f.origen.label) + '</button>' +
         '<span class="meta-fila">' + html(f.origen.title) + '</span></td><td>' +
         estadoChip(f.resultado) + '<span class="meta-fila">' +
@@ -287,7 +346,7 @@
     return escenario;
   }
 
-  function cambiarFecha(fecha) {
+  function cambiarFecha(fecha, mostrarElegida = false) {
     if (!motor.fechaValida(fecha) || fecha < corpus.from || fecha > corpus.cutoff) {
       $("fecha").value = state.fecha;
       $("error-fecha").textContent = "Use una fecha entre el " + fechaLegible(corpus.from) + " y el " + fechaLegible(corpus.cutoff) + ".";
@@ -298,12 +357,23 @@
     state.fecha = fecha;
     $("fecha").value = fecha;
     const hito = corpus.hitos.find((h) => h.date === fecha);
-    $("descripcion-fecha").textContent = hito?.note ?? "Consulta en el intervalo documental de la muestra.";
+    $("descripcion-fecha").textContent = fecha === corpus.cutoff
+      ? "Consulta ampliada de la Ley 9986, su reglamento y los destinos relacionados."
+      : hito?.note ?? "Consulta en el intervalo documental de la muestra histórica.";
     botones($("hitos"), "data-date", fecha);
-    state.resultados = motor.auditar(modelo, fecha);
+    const modelo = modeloPara(fecha);
+    state.resultados = modelo === modeloAmpliado ? [...resultadosCorte] : motor.auditar(modeloHistorico, fecha);
     state.resultados.sort((a, b) => prioridad[motor.grupo(a)] - prioridad[motor.grupo(b)]);
+    state.paginas.remisiones = 1;
+    state.paginas.impacto = 1;
+    const filtro = $("filtro-origen").value;
+    const opciones = new Map(state.resultados.map((fila) => [fila.origen.norma.id, fila.origen.norma.label]));
+    $("filtro-origen").innerHTML = '<option value="">Todos los orígenes</option>' +
+      [...opciones].map(([id, label]) => '<option value="' + html(id) + '">' + html(label) + '</option>').join("");
+    $("filtro-origen").value = opciones.has(filtro) ? filtro : "";
     renderMetricas();
-    renderResultados();
+    actualizarCobertura(modelo);
+    renderResultados(mostrarElegida);
     if (state.pagina === "simulacion") renderSimulacion();
   }
 
@@ -332,24 +402,29 @@
     state.elegida = id;
     state.filtro = "todas";
     $("busqueda").value = "";
+    $("filtro-origen").value = "";
     cambiarVista("auditoria");
-    cambiarFecha(fecha);
+    cambiarFecha(fecha, true);
     $("titulo-evidencia").focus();
   }
 
   function exportar() {
+    const modelo = modeloPara(state.fecha);
     const escenario = state.pagina === "simulacion" && state.objetivo
       ? motor.simular(modelo, state.fecha, state.objetivo, state.resultados) : null;
     const evidencia = (f) => ({
       id: f.id, origen: f.origen.label, destinoCitado: f.targetLabel, resultado: f.resultado,
-      estadoDocumentalDestino: f.estadoDestino.estado, versionOrigenDesde: f.version.from,
+      estadoDocumentalDestino: f.estadoDestino.estado, causaSinCobertura: f.faltaCobertura,
+      versionOrigenDesde: f.version.observada ? null : f.version.from,
+      textoOrigenObservadoAlCorte: f.version.observada ? f.version.from : null,
       fechasCitadas: f.fechas, contexto: f.contexto ?? null,
       menciones: f.menciones.map((m) => ({ cita: m.evidencia, fragmento: m.fragmento, modo: m.modo, inciso: m.inciso })),
       fuentes: { versionOrigen: f.version.source, oficialOrigen: f.origen.norma.official,
         oficialDestino: f.targetOfficial, estadoDestino: f.estadoDestino.fuente },
-      marcadaRevisada: state.revisadas.has(claveRevision(f))
+      marcadaRevisada: state.revisadas.has(claveRevision(f.id))
     });
-    const payload = { muestra: corpus.id, fechaConsulta: state.fecha, corteDocumental: corpus.cutoff,
+    const payload = { muestra: modelo.corpus.id, fechaConsulta: state.fecha, corteDocumental: corpus.cutoff,
+      cobertura: motor.cobertura(modelo, state.fecha, state.resultados),
       remisiones: state.resultados.map(evidencia) };
     if (escenario) payload.escenario = { tipo: "derogacion-hipotetica", objetivo: escenario.objetivo.key,
       afectadas: escenario.impactadas.map((f) => f.id), origenRetirado: escenario.excluidas.map((f) => f.id) };
@@ -364,21 +439,26 @@
     $("aviso").textContent = "Evidencia descargada en JSON.";
   }
 
-  const totalArticulos = corpus.normas.reduce((total, norma) => total + norma.articles.length, 0);
-  const alcance = corpus.normas.length + " normas · " + totalArticulos + " artículos";
+  const { normas, articulosIndexados, origenes, resueltas } = motor.cobertura(modeloAmpliado, corpus.cutoff, resultadosCorte);
+  const alcance = normas + " normas · " + articulosIndexados + " artículos indexados";
   $("alcance-breve").textContent = alcance;
   $("alcance-metodo").textContent = alcance + " · Corte " + fechaLegible(corpus.cutoff);
+  $("avance-metodo").textContent = "El corte ampliado examina " + origenes + " artículos de origen y documenta el estado del destino en " +
+    resueltas + " de " + resultadosCorte.length + " remisiones.";
   $("fecha").min = corpus.from;
   $("fecha").max = corpus.cutoff;
   $("hitos").innerHTML = corpus.hitos.map((h) =>
     '<button type="button" class="hito" data-date="' + html(h.date) + '" aria-pressed="false"><span>' +
-    html(fechaLegible(h.date)) + '</span><strong>' + html(h.label) + '</strong></button>').join("");
+    html(fechaLegible(h.date)) + '</span><strong>' + html(h.date === corpus.cutoff ? "Corte ampliado" : h.label) + '</strong></button>').join("");
   $("metricas").innerHTML = metricas.map(([id, titulo]) => '<button type="button" class="metrica panel" data-filter="' +
     id + '" aria-pressed="false"><span class="metrica-label">' + html(titulo) + '</span><strong>0</strong></button>').join("");
-  $("normas").innerHTML = corpus.normas.map((n) => '<li><div><strong>' + html(n.label + " · " + n.title) +
-    '</strong><p>Artículos de la muestra ' + html(n.articles.map((a) => a.n).join(", ")) + '</p></div><div>' +
-    enlace("SINALEVI", n.official) + (n.consolidated ? enlace("LawCodex", n.consolidated.url) :
-      enlace("Lexifina", n.articles[0].versions[0].source.url)) + '</div></li>').join("");
+  $("normas").innerHTML = modeloAmpliado.corpus.normas.map((n) => {
+    const detalle = n.articles.length > 8 ? n.articles.length + " artículos indexados"
+      : n.articles.length ? "Artículos indexados " + n.articles.map((a) => a.n).join(", ") : "Referencia a la norma";
+    return '<li><div><strong>' + html(n.label + " · " + n.title) + '</strong><p>' + html(detalle) +
+      '</p></div><div>' + enlace("SINALEVI", n.official) +
+      (n.consolidated ? enlace(n.consolidated.title, n.consolidated.url) : "") + '</div></li>';
+  }).join("");
   $("documentos").innerHTML = corpus.hitos.filter((h) => h.sources).map((h) =>
     '<li><div><strong>' + html(fechaLegible(h.date) + " · " + h.label) + '</strong><p>' + html(h.note) +
     '</p></div><div>' + h.sources.map((f) => enlace(f.title, f.url)).join(" ") + '</div></li>').join("");
@@ -410,14 +490,29 @@
     const boton = e.target.closest("[data-date]");
     if (boton) cambiarFecha(boton.dataset.date);
   });
+  function aplicarFiltros() {
+    state.paginas.remisiones = 1;
+    renderResultados();
+  }
   $("metricas").addEventListener("click", (e) => {
     const boton = e.target.closest("[data-filter]");
     if (!boton) return;
     state.filtro = boton.dataset.filter;
     renderMetricas();
-    renderResultados();
+    aplicarFiltros();
   });
-  $("busqueda").addEventListener("input", renderResultados);
+  $("busqueda").addEventListener("input", aplicarFiltros);
+  $("filtro-origen").addEventListener("change", aplicarFiltros);
+  for (const [tipo, actualizar] of [["remisiones", renderResultados], ["impacto", renderSimulacion]]) {
+    $(tipo + "-anterior").addEventListener("click", () => {
+      state.paginas[tipo]--;
+      actualizar();
+    });
+    $(tipo + "-siguiente").addEventListener("click", () => {
+      state.paginas[tipo]++;
+      actualizar();
+    });
+  }
   $("filas").addEventListener("click", (e) => {
     const boton = e.target.closest("[data-fila]");
     if (!boton) return;
@@ -434,7 +529,7 @@
   });
   $("evidencia").addEventListener("click", (e) => {
     if (e.target.id !== "revision") return;
-    const key = state.fecha + "/" + state.elegida;
+    const key = claveRevision(state.elegida);
     if (!state.revisadas.delete(key)) state.revisadas.add(key);
     try {
       localStorage.setItem(storageKey, JSON.stringify([...state.revisadas]));
@@ -445,10 +540,13 @@
     renderResultados();
     $("revision").focus();
   });
-  $("objetivo").addEventListener("change", (e) => {
+  function seleccionarObjetivo(e) {
     state.objetivo = e.target.value;
+    state.paginas.impacto = 1;
     renderSimulacion();
-  });
+  }
+  $("objetivo").addEventListener("change", seleccionarObjetivo);
+  $("objetivo-norma").addEventListener("change", seleccionarObjetivo);
   $("filas-impacto").addEventListener("click", (e) => {
     const boton = e.target.closest("[data-inspeccionar]");
     if (boton) abrirRemision(boton.dataset.inspeccionar, state.fecha);
