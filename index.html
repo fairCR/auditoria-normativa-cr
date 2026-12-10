@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Auditoría normativa · Costa Rica</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="datos.js"></script>
+  <script defer src="motor.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir al contenido</a>
+  <aside class="sidebar">
+    <div class="marca">
+      <span class="marca-simbolo" aria-hidden="true">§</span>
+      <div><strong>Auditoría normativa</strong><span>Costa Rica</span></div>
+    </div>
+    <nav class="navegacion" aria-label="Vistas del prototipo">
+      <button type="button" data-view="metodologia" aria-current="page"><span aria-hidden="true">◎</span> Metodología</button>
+      <button type="button" data-view="auditoria"><span aria-hidden="true">↗</span> Remisiones</button>
+      <button type="button" data-view="simulacion"><span aria-hidden="true">∆</span> Simular derogación</button>
+      <button type="button" data-view="glosario"><span aria-hidden="true">Aa</span> Glosario</button>
+      <button type="button" data-view="fuentes"><span aria-hidden="true">≡</span> Fuentes y alcance</button>
+    </nav>
+    <div class="corpus">
+      <span class="punto" aria-hidden="true"></span>
+      <div><strong>Muestra documental</strong><span id="alcance-breve"></span></div>
+    </div>
+  </aside>
+
+  <main id="principal" class="principal" tabindex="-1">
+    <div class="contenido">
+      <header class="encabezado">
+        <div>
+          <p class="seccion">Piloto de contratación pública</p>
+          <h1 id="titulo" tabindex="-1">Cómo funciona la auditoría</h1>
+          <p id="bajada">Una ley puede citar a otra. El prototipo sigue esa cita, comprueba el estado del destino en una fecha y muestra la evidencia para revisarla.</p>
+        </div>
+        <div class="acciones" id="acciones" hidden>
+          <div class="accion">
+            <button type="button" id="exportar" class="boton secundario" aria-describedby="ayuda-exportar"><span aria-hidden="true">↓</span> Exportar evidencia</button>
+            <p id="ayuda-exportar" class="ayuda-accion">Descarga la consulta completa y sus fuentes en JSON.</p>
+          </div>
+          <div class="accion" id="accion-simular">
+            <button type="button" id="abrir-simulacion" data-view="simulacion" class="boton primario" aria-describedby="ayuda-simular">Simular derogación <span aria-hidden="true">→</span></button>
+            <p id="ayuda-simular" class="ayuda-accion">Abre un escenario para elegir qué norma o artículo se retiraría y ver qué citas se verían afectadas.</p>
+          </div>
+        </div>
+      </header>
+
+      <noscript>Active JavaScript en el navegador para usar el prototipo local.</noscript>
+      <section id="metodologia" aria-label="Guía metodológica">
+        <section class="panel metodo-proceso" aria-labelledby="titulo-proceso">
+          <div class="metodo-cabecera">
+            <h2 id="titulo-proceso">De la cita a la evidencia</h2>
+            <p id="alcance-metodo" class="dato-muestra"></p>
+          </div>
+          <ol class="pasos-auditoria">
+            <li>
+              <strong>Localizar la cita</strong>
+              <p>El sistema lee un fragmento y anota qué artículo cita a qué otra norma o artículo.</p>
+            </li>
+            <li>
+              <strong>Consultar la fecha</strong>
+              <p>Busca la versión y el estado del destino. Comprueba si una fuente documenta una excepción para esa cita.</p>
+            </li>
+            <li>
+              <strong>Mostrar el resultado</strong>
+              <p>Aplica la regla y presenta el texto, la fecha y los enlaces que una persona puede cotejar.</p>
+            </li>
+          </ol>
+          <div class="acciones">
+            <div class="accion">
+              <button type="button" class="boton primario" data-view="auditoria" aria-describedby="ayuda-inicio-auditar">Consultar remisiones <span aria-hidden="true">→</span></button>
+              <p id="ayuda-inicio-auditar" class="ayuda-accion">Abre la lista de citas y sus fuentes. Puedes cambiar la fecha y filtrar los resultados.</p>
+            </div>
+            <div class="accion">
+              <button type="button" class="boton secundario" data-view="glosario" aria-describedby="ayuda-inicio-glosario">Ver glosario</button>
+              <p id="ayuda-inicio-glosario" class="ayuda-accion">Explica los términos y las etiquetas que verás en los resultados.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="ejemplos-metodo">
+          <section class="panel ejemplo" aria-labelledby="titulo-ejemplo-fecha">
+            <header>
+              <h2 id="titulo-ejemplo-fecha">La misma cita en dos fechas</h2>
+              <p>Selecciona una fecha para ver cómo una resolución cambió el resultado de esta cita.</p>
+            </header>
+            <div class="opciones-ejemplo" id="fechas-ejemplo" role="group" aria-label="Fecha del ejemplo">
+              <button type="button" data-ejemplo-fecha="2024-08-07" aria-pressed="true">7 ago 2024</button>
+              <button type="button" data-ejemplo-fecha="2025-02-26" aria-pressed="false">26 feb 2025</button>
+            </div>
+            <div class="diagrama-ejemplo" id="diagrama-fecha"></div>
+            <p class="lectura-ejemplo" id="lectura-fecha" role="status"></p>
+            <div class="accion">
+              <button type="button" id="abrir-ejemplo-fecha" class="boton secundario" aria-describedby="ayuda-ejemplo-fecha">Ver esta cita en la auditoría <span aria-hidden="true">→</span></button>
+              <p id="ayuda-ejemplo-fecha" class="ayuda-accion">Abre el fragmento y sus fuentes en la fecha que seleccionaste.</p>
+            </div>
+          </section>
+
+          <section class="panel ejemplo" aria-labelledby="titulo-ejemplo-impacto">
+            <header>
+              <h2 id="titulo-ejemplo-impacto">Si se derogara un artículo</h2>
+              <p>Compara qué pasa con las citas al artículo 1 de la Ley 9986 en el corte de la muestra.</p>
+            </header>
+            <div class="opciones-ejemplo" id="estados-ejemplo" role="group" aria-label="Escenario del ejemplo">
+              <button type="button" data-ejemplo-escenario="documentado" aria-pressed="true">Situación documentada</button>
+              <button type="button" data-ejemplo-escenario="hipotetico" aria-pressed="false">Con derogación hipotética</button>
+            </div>
+            <div class="diagrama-ejemplo" id="diagrama-impacto"></div>
+            <p class="lectura-ejemplo" id="lectura-impacto" role="status"></p>
+            <div class="accion">
+              <button type="button" id="abrir-ejemplo-simulacion" class="boton secundario" aria-describedby="ayuda-ejemplo-simulacion">Simular derogación <span aria-hidden="true">→</span></button>
+              <p id="ayuda-ejemplo-simulacion" class="ayuda-accion">Abre el simulador con este artículo. Ahí puedes elegir otro destino y revisar qué citas se afectarían.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="notas-metodo">
+          <section class="panel explicacion">
+            <h2>Qué queda para revisión jurídica</h2>
+            <p>Las fuentes sostienen los hechos que entran al cálculo. Lee el fragmento y la fuente antes de interpretar una alerta. Comprueba los transitorios, los efectos retroactivos y el alcance de los fallos cuando apliquen al expediente.</p>
+            <p>Los hitos de la Sala se muestran en la fecha de cada resolución. La cobertura se limita a los fragmentos y versiones de la muestra.</p>
+            <button type="button" class="enlace-fila enlace-contextual" data-view="fuentes">Consultar las fuentes de la muestra <span aria-hidden="true">→</span></button>
+          </section>
+          <section class="panel explicacion">
+            <h2>Qué comprueba Lean 4</h2>
+            <p>Una regla formal dice qué resultado debe darse ante ciertos datos. Lean comprueba propiedades de las reglas, por ejemplo, que un destino sin datos siempre se clasifique «Sin cobertura».</p>
+            <details class="regla-formal">
+              <summary>Ver las entradas, las salidas y la prueba</summary>
+              <p>La función recibe el estado registrado del destino y el contexto de la remisión. Esta tabla muestra resultados del motor para cuatro combinaciones.</p>
+              <div class="tabla">
+                <table>
+                  <thead><tr><th scope="col">Estado</th><th scope="col">Contexto</th><th scope="col">Resultado</th></tr></thead>
+                  <tbody id="tabla-regla"></tbody>
+                </table>
+              </div>
+              <pre><code>theorem sinDatosImplicaSinCobertura (contexto : Contexto) :
+    clasificar .sinDatos contexto = .sinCobertura := rfl</code></pre>
+              <p>La prueba vale para cualquier contexto porque la regla devuelve «Sin cobertura» siempre que falten datos.</p>
+              <p>El navegador calcula con JavaScript. Al ejecutar <code>node verificar.cjs</code>, el verificador ejecuta Lean y compara 48 salidas de ambas implementaciones.</p>
+              <a href="Auditoria.lean">Abrir el modelo Lean <span aria-hidden="true">↗</span></a>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <section class="periodo panel" id="periodo" aria-labelledby="titulo-periodo" hidden>
+        <div class="periodo-barra">
+          <div>
+            <h2 id="titulo-periodo">Historial documentado</h2>
+            <p id="descripcion-fecha">Seleccione un hito o elija una fecha de consulta.</p>
+          </div>
+          <div class="selector-fecha">
+            <label for="fecha">Fecha de consulta</label>
+            <input type="date" id="fecha" aria-describedby="ayuda-fecha error-fecha" required>
+          </div>
+        </div>
+        <div class="hitos" id="hitos" role="group" aria-label="Hitos de la muestra"></div>
+        <p class="ayuda" id="ayuda-fecha">La fecha de consulta determina la versión y el estado que usa el cálculo.</p>
+        <p id="error-fecha" class="error" role="status" hidden></p>
+      </section>
+
+      <section id="auditoria" aria-label="Resultados de auditoría" hidden>
+        <div id="metricas" class="metricas" role="group" aria-label="Filtrar las remisiones por resultado"></div>
+        <details class="panel guia-contextual">
+          <summary>Cómo leer la tabla</summary>
+          <p>El <strong>origen</strong> es el artículo que hace la cita. El <strong>destino</strong> es la norma o el artículo citado. Una fila puede reunir varias menciones al mismo destino.</p>
+          <p>Selecciona un origen para ver el texto y sus fuentes. Las tarjetas de arriba filtran la tabla por resultado.</p>
+          <button type="button" class="enlace-fila enlace-contextual" data-view="glosario">Ver qué significa cada resultado <span aria-hidden="true">→</span></button>
+        </details>
+        <div class="mesa">
+          <section class="panel resultados" aria-labelledby="titulo-resultados">
+            <div class="panel-cabecera">
+              <div>
+                <h2 id="titulo-resultados">Remisiones detectadas</h2>
+                <p id="conteo" role="status"></p>
+              </div>
+              <div class="busqueda">
+                <label class="sr" for="busqueda">Buscar por ley o artículo</label>
+                <span aria-hidden="true"></span>
+                <input type="search" id="busqueda" placeholder="Buscar ley o artículo">
+              </div>
+            </div>
+            <div class="tabla">
+              <table>
+                <thead><tr><th scope="col">Origen</th><th scope="col">Destino citado</th><th scope="col">Resultado</th></tr></thead>
+                <tbody id="filas"></tbody>
+              </table>
+            </div>
+            <p id="sin-resultados" class="vacio" hidden></p>
+          </section>
+          <section id="evidencia" class="panel evidencia" aria-labelledby="titulo-evidencia"></section>
+        </div>
+      </section>
+
+      <section id="simulacion" aria-labelledby="titulo-escenario" hidden>
+        <div class="simulacion-grid">
+          <section class="panel escenario">
+            <h2 id="titulo-escenario">Escenario hipotético</h2>
+            <p>El simulador compara la situación documentada con la retirada hipotética de una norma o un artículo en la fecha de consulta.</p>
+            <label for="objetivo">¿Qué disposición se derogaría?</label>
+            <select id="objetivo" aria-describedby="ayuda-objetivo"></select>
+            <p id="ayuda-objetivo" class="ayuda">El impacto se actualiza al elegir el destino. Con una norma completa se retiran también sus artículos incluidos en la muestra.</p>
+            <p id="nombre-objetivo" class="ayuda"></p>
+            <div class="supuesto"><strong>Cómo se cuentan las remisiones</strong><span>Se cuentan las citas directas de orígenes que seguirían vigentes. Si el supuesto también retira el origen, esa cita sale del recuento.</span></div>
+          </section>
+          <section class="panel mapa" aria-labelledby="titulo-mapa">
+            <h2 id="titulo-mapa">Impacto directo</h2>
+            <div class="flujo" id="flujo"></div>
+            <p id="retiradas" class="ayuda"></p>
+          </section>
+        </div>
+        <section id="impactos" class="panel impactos" aria-labelledby="titulo-impactos">
+          <div class="panel-cabecera"><div><h2 id="titulo-impactos">Remisiones que requieren revisión</h2><p id="conteo-impacto" role="status"></p><p>Selecciona un origen para abrir su evidencia en la auditoría.</p></div></div>
+          <div class="tabla">
+            <table>
+              <thead><tr><th scope="col">Origen</th><th scope="col">Antes</th><th scope="col">En el escenario</th></tr></thead>
+              <tbody id="filas-impacto"></tbody>
+            </table>
+          </div>
+          <p id="sin-impacto" class="vacio" hidden></p>
+        </section>
+      </section>
+
+      <section id="glosario" aria-label="Glosario y significados" hidden>
+        <div class="glosario-grid">
+          <section class="panel glosario-panel" aria-labelledby="titulo-conceptos">
+            <h2 id="titulo-conceptos">Conceptos de la auditoría</h2>
+            <dl class="definiciones">
+              <div><dt>Norma y disposición</dt><dd>Una norma es un instrumento jurídico, como una ley o un decreto. Una disposición es una parte, como un artículo o inciso.</dd></div>
+              <div><dt>Remisión</dt><dd>Referencia que una disposición hace a otra. El artículo que cita es el <strong>origen</strong>. La norma o artículo citado es el <strong>destino</strong>.</dd></div>
+              <div><dt>Vigencia y versión</dt><dd>La vigencia indica cuándo rige una norma o disposición. La versión es el texto documentado para un período.</dd></div>
+              <div><dt>Derogación</dt><dd>Retiro de vigencia de una norma o parte de ella. Algunos supuestos requieren revisar transitorios o excepciones.</dd></div>
+              <div><dt>Supletoriedad</dt><dd>Aplicación de una regla para cubrir lo que otra deja sin regular, dentro del alcance que documentan las fuentes.</dd></div>
+              <div><dt>Fecha de consulta y corte de la muestra</dt><dd>La primera es el día que eliges examinar. El corte es la última fecha cubierta por la muestra.</dd></div>
+              <div><dt>Cobertura y evidencia</dt><dd>La cobertura indica qué normas, artículos y fechas se pueden comprobar. La evidencia reúne el fragmento, la versión y los enlaces que respaldan la lectura.</dd></div>
+              <div><dt>Regla formal</dt><dd>Instrucción precisa que produce un resultado a partir de datos definidos. Lean 4 permite demostrar propiedades de esas reglas.</dd></div>
+              <div><dt>Simulación de derogación</dt><dd>Comparación que supone la retirada de un destino y muestra qué citas directas habría que revisar.</dd></div>
+            </dl>
+          </section>
+          <section class="panel glosario-panel" aria-labelledby="titulo-significados">
+            <h2 id="titulo-significados">Significado de los resultados</h2>
+            <dl class="definiciones" id="significados"></dl>
+            <p class="glosario-nota"><strong>Para revisión</strong> reúne resultados que requieren leer el contexto. Incluye derogatorias, destinos aún sin vigencia, excepciones, supletoriedad reconducida y fechas señaladas.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="fuentes" aria-labelledby="titulo-corpus" hidden>
+        <div class="lectura">
+          <section class="panel explicacion">
+            <h2>Qué comprueba</h2>
+            <p>Extrae remisiones de fragmentos seleccionados y contrasta la situación documentada del destino en la fecha consultada. Coteja fechas explícitas cuando puede vincularlas con una norma de la muestra.</p>
+            <p>Los resultados cubren números de artículo. Los incisos citados se conservan en la evidencia para revisión.</p>
+          </section>
+          <section class="panel explicacion">
+            <h2>Cómo leer las fechas</h2>
+            <p>La línea de tiempo sigue el registro documental. Para los fallos de la Sala muestra las fechas de las resoluciones y deja la aplicación retroactiva, los transitorios y los efectos en expedientes concretos a revisión jurídica.</p>
+            <p>Una remisión sin cobertura indica que falta evidencia en esta muestra.</p>
+          </section>
+          <section class="panel explicacion">
+            <h2>Reglas en Lean 4</h2>
+            <p>El modelo formal cubre la clasificación de destinos, los límites de los intervalos, el contraste de fechas y la condición de impacto directo.</p>
+            <p>El cotejo con JavaScript verifica esas reglas. La extracción y los datos se verifican con evidencia y casos de prueba.</p>
+            <a href="Auditoria.lean">Abrir el modelo Lean <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+        <section class="panel fuentes-lista">
+          <div class="panel-cabecera"><div><h2 id="titulo-corpus">Normas en la muestra</h2><p>Instantánea consolidada y versiones archivadas por artículo.</p></div></div>
+          <ul id="normas"></ul>
+          <div class="repositorios">
+            <a href="https://github.com/LawCodex/cr" target="_blank" rel="noopener noreferrer">LawCodex/cr <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/lexifina/costa-rica-law" target="_blank" rel="noopener noreferrer">lexifina/costa-rica-law <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+        <section class="panel fuentes-lista">
+          <div class="panel-cabecera"><div><h2>Documentos que fijan los cambios</h2><p>Enlaces para reproducir la cronología de la muestra.</p></div></div>
+          <ul id="documentos"></ul>
+        </section>
+      </section>
+
+      <footer class="pie">Piloto local de auditoría normativa <span aria-hidden="true">·</span> Resultados sujetos a revisión jurídica</footer>
+      <p id="aviso" class="sr" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>
