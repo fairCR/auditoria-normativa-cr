@@ -7437,9 +7437,63 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1964/ley-3284-id6239.md#L4119"
           },
-          "excerpts": []
+          "excerpts": [
+            "El fiduciario no podrá delegar sus funciones, pero sí designar, bajo su responsabilidad, a los auxiliares y apoderados que demande la ejecución de determinados actos del fideicomiso."
+          ]
         }
       ]
+    },
+    {
+      "id": "ley-4755",
+      "label": "Ley 4755",
+      "number": "4755",
+      "type": "ley",
+      "title": "Código de Normas y Procedimientos Tributarios ( Código Tributario )",
+      "aliases": [
+        "Código de Normas y Procedimientos Tributarios ( Código Tributario )"
+      ],
+      "enacted": "1971-05-03",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=6530&param2=148766&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1971/ley-4755-id6530.md"
+      },
+      "origen": false,
+      "articulos": [
+        {
+          "n": "117",
+          "title": "",
+          "status": "vigente",
+          "source": {
+            "title": "Texto consolidado · LawCodex",
+            "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1971/ley-4755-id6530.md#L1503"
+          },
+          "excerpts": [
+            "Carácter confidencial de las informaciones.Las informaciones que la Administración Tributaria obtenga de los contribuyentes, responsables y terceros, por cualquier medio, tienen carácter confidencial; y sus funcionarios y empleados no pueden divulgar en forma alguna la cuantía u origen de las rentas, ni ningún otro dato que figure en las declaraciones, ni deben permitir que estas o sus copias, libros o documentos, que contengan extractos o referencia de ellas sean vistos por otras personas que las encargadas en la Administración de velar por el cumplimiento de las disposiciones legales reguladoras de los tributos a su cargo.",
+            "No obstante lo dispuesto en el párrafo anterior, el contribuyente, su representante legal, o cualquier otra persona debidamente autorizada por aquel, pueden examinar los datos y anexos consignados en sus respectivas declaraciones juradas, lo mismo que cualquier expediente que contemple ajustes o reclamaciones formuladas sobre dichas declaraciones."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ley-6054",
+      "label": "Ley 6054",
+      "number": "6054",
+      "type": "ley",
+      "title": "Ley Orgánica del Ministerio de Economía, Industria y Comercio",
+      "aliases": [
+        "Ley Orgánica del Ministerio de Economía, Industria y Comercio"
+      ],
+      "enacted": "1977-06-14",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=48541&param2=146094&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1977/ley-6054-id48541.md"
+      },
+      "origen": false,
+      "articulos": []
     },
     {
       "id": "ley-6227",
@@ -7467,7 +7521,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1978/ley-6227-id13231.md#L931"
           },
-          "excerpts": []
+          "excerpts": [
+            "1. Habrá relación de dirección cuando dos órganos de administración activa tengan diversa competencia por razón de la materia y uno de ellos pueda ordenar la actividad, pero no los actos, del otro, imponiéndole las metas de la misma y los tipos de medios que habrá de emplear para realizarlas, dentro de una relación de confianza incompatible con órdenes, instrucciones o circulares.",
+            "2. La jerarquía implicará la potestad de dirección, pero no a la inversa."
+          ]
         },
         {
           "n": "100",
@@ -7477,7 +7534,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1978/ley-6227-id13231.md#L937"
           },
-          "excerpts": []
+          "excerpts": [
+            "1. Cuando un órgano tenga potestad de dirección sobre otro podrá impartirle directrices, vigilar su cumplimiento y sancionar con la remoción al titular que falte a las mismas en forma reiterada y grave, sin justificar la inobservancia.",
+            "2. El órgano director no tendrá como tal potestad jerárquica sobre el dirigido, y éste tendrá en todo caso discrecionalidad para aplicar las directrices de acuerdo con las circunstancias."
+          ]
         },
         {
           "n": "149",
@@ -7487,7 +7547,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1978/ley-6227-id13231.md#L1307"
           },
-          "excerpts": []
+          "excerpts": [
+            "1. Los medios de la ejecución administrativa serán los siguientes:",
+            "a) Ejecución forzada mediante apremio sobre el patrimonio del administrado, cuando se trate de crédito líquido de la Administración, todo con aplicación de las normas pertinentes del Código de Procedimientos Civiles sobre embargo y remate, con la salvedad de que el título ejecutivo podrá ser la certificación del acto constitutivo del crédito expedida por el órgano competente para ordenar la ejecución;"
+          ]
         },
         {
           "n": "173",
@@ -7497,7 +7560,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1978/ley-6227-id13231.md#L1463"
           },
-          "excerpts": []
+          "excerpts": [
+            "1) Cuando la nulidad absoluta de un acto declaratorio de derechos sea evidente y manifiesta, podrá ser declarada por la Administración en la vía administrativa, sin necesidad de recurrir al contencioso-administrativo de lesividad, previsto en el Código Procesal Contencioso-Administrativo, previo dictamen favorable de la Procuraduría General de la República; este dictamen es obligatorio y vinculante. Cuando la nulidad absoluta verse sobre actos administrativos directamente relacionados con el proceso presupuestario o la contratación administrativa, la Contraloría General de la República deberá rendir el dictamen.",
+            "En ambos casos, los dictámenes respectivos deberán pronunciarse expresamente sobre el carácter absoluto, evidente y manifiesto de la nulidad invocada."
+          ]
         },
         {
           "n": "174",
@@ -7507,7 +7573,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1978/ley-6227-id13231.md#L1483"
           },
-          "excerpts": []
+          "excerpts": [
+            "1. La Administración estará obligada a anular de oficio el acto absolutamente nulo, dentro de las limitaciones de esta Ley.",
+            "2. La anulación de oficio del acto relativamente nulo será discrecional y deberá estar justificada por un motivo de oportunidad, específico y actual."
+          ]
         }
       ]
     },
@@ -7526,6 +7595,25 @@
       "consolidated": {
         "title": "Texto consolidado · LawCodex",
         "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1983/ley-6914-id1933.md"
+      },
+      "origen": false,
+      "articulos": []
+    },
+    {
+      "id": "ley-7337",
+      "label": "Ley 7337",
+      "number": "7337",
+      "type": "ley",
+      "title": "Crea Concepto Salario Base para Delitos Especiales del Código Penal",
+      "aliases": [
+        "Crea Concepto Salario Base para Delitos Especiales del Código Penal"
+      ],
+      "enacted": "1993-05-05",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=20026&param2=21317&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1993/ley-7337-id20026.md"
       },
       "origen": false,
       "articulos": []
@@ -7556,7 +7644,9 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1994/ley-7428-id21629.md#L83"
           },
-          "excerpts": []
+          "excerpts": [
+            "Control sobre fondos y actividades privados. Todo otorgamiento de beneficios patrimoniales, gratuito o sin contraprestación alguna, y toda liberación de obligaciones, por los componentes de la Hacienda Pública, en favor de un sujeto privado, deberán darse por ley o de acuerdo con una ley, de conformidad con los principios constitucionales, y con fundamento en la presente ley estarán sujetos a la fiscalización facultativa de la Contraloría General de la República. Cuando se otorgue el beneficio de una transferencia de fondos del sector público al privado, gratuita o sin contraprestación alguna, la entidad privada deberá administrarla en el Sistema de Cuentas del Sector Público; además, llevará registros de su empleo, independientes de los que corresponden a otros fondos de su propiedad o administración. Asimismo, someterá a la aprobación de la Contraloría General de la República, el presupuesto correspondiente al beneficio concedido."
+          ]
         },
         {
           "n": "13",
@@ -7566,7 +7656,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1994/ley-7428-id21629.md#L139"
           },
-          "excerpts": []
+          "excerpts": [
+            "Garantía de acceso y disposiciones de información. Con las salvedades de orden constitucional y legal para cumplir con sus cometidos, la Contraloría General de la República tendrá acceso a cualquier fuente o sistema de información, registro, documento, instrumento, cuenta o declaración de los sujetos pasivos públicos.",
+            "Con las salvedades de orden constitucional y legal, la Contraloría General de la República tendrá acceso a la contabilidad, correspondencia y en general a los documentos emitidos o recibidos por los sujetos pasivos privados, para el ejercicio del control y la fiscalización aquí contemplados."
+          ]
         },
         {
           "n": "28",
@@ -7576,7 +7669,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1994/ley-7428-id21629.md#L265"
           },
-          "excerpts": []
+          "excerpts": [
+            "Declaración de nulidad. Dentro del ámbito de su competencia, la Contraloría General de la República, de oficio o por reclamo del titular de un derecho subjetivo o de un interés legítimo, podrá declarar la nulidad absoluta, evidente y manifiesta, que advierta en los actos o contratos administrativos de los sujetos pasivos, con sujeción a lo dispuesto en el artículo 173 de la Ley general de la Administración Pública, y sin perjuicio de las potestades anulatorias de la Administración activa.",
+            "Cuando alguien que no sea titular de un derecho subjetivo ni de un interés legítimo, presente una denuncia, la intervención de la Contraloría será facultativa."
+          ]
         }
       ]
     },
@@ -7674,7 +7770,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1995/ley-7558-id40928.md#L655"
           },
-          "excerpts": []
+          "excerpts": [
+            "Valor comercial efectivo",
+            "Los actos, contratos y obligaciones en moneda extranjera serán válidos, eficaces y exigibles; pero podrán ser pagados a opción del deudor, en colones computados según el valor comercial efectivo que, a la fecha del pago, tuviera la moneda extranjera adeudada. Se entenderá como valor comercial el tipo de cambio promedio calculado por el Banco Central de Costa Rica, para las operaciones del mercado cambiario, donde no existan restricciones para la compra o venta de divisas. El Banco Central deberá hacer del conocimiento público, la metodología aplicada en dicho cálculo."
+          ]
         },
         {
           "n": "49",
@@ -7684,7 +7783,62 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1995/ley-7558-id40928.md#L661"
           },
-          "excerpts": []
+          "excerpts": [
+            "Pagos en moneda extranjera",
+            "Como excepción de lo dispuesto en el artículo anterior, podrán pactarse en moneda extranjera y, en tales casos, deberán pagarse en ella:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ley-7732",
+      "label": "Ley 7732",
+      "number": "7732",
+      "type": "ley",
+      "title": "Ley Reguladora del Mercado de Valores",
+      "aliases": [
+        "Ley Reguladora del Mercado de Valores"
+      ],
+      "enacted": "1997-12-17",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=29302&param2=152298&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/1997/ley-7732-id29302.md"
+      },
+      "origen": false,
+      "articulos": []
+    },
+    {
+      "id": "ley-8114",
+      "label": "Ley 8114",
+      "number": "8114",
+      "type": "ley",
+      "title": "Ley de Simplificación y Eficiencia Tributarias",
+      "aliases": [
+        "Ley de Simplificación y Eficiencia Tributarias"
+      ],
+      "enacted": "2001-07-04",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=46631&param2=152668&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2001/ley-8114-id46631.md"
+      },
+      "origen": false,
+      "articulos": [
+        {
+          "n": "6",
+          "title": "",
+          "status": "vigente",
+          "source": {
+            "title": "Texto consolidado · LawCodex",
+            "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2001/ley-8114-id46631.md#L211"
+          },
+          "excerpts": [
+            "Fiscalización para garantizar la calidad de la red vial nacional . Para lograr la eficiencia de la inversión pública, la Universidad de Costa Rica podrá celebrar convenios con el Consejo Nacional de Vialidad (CONAVI) a fin de realizar, por intermedio de su Laboratorio Nacional de Materiales y Modelos Estructurales, las siguientes tareas:",
+            "j) Con la finalidad de garantizar la calidad de la red vial cantonal y en lo que razonablemente sea aplicable, las municipalidades y la Universidad de Costa Rica, por intermedio del Lanamme, podrán celebrar convenios que les permitan realizar, en la circunscripción territorial municipal, tareas equivalentes a las establecidas en los incisos anteriores."
+          ]
         }
       ]
     },
@@ -7714,7 +7868,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2001/ley-8131-id47258.md#L97"
           },
-          "excerpts": []
+          "excerpts": [
+            "Financiamiento de gastos corrientes",
+            "Para los efectos de una adecuada gestión financiera, no podrán financiarse gastos corrientes con ingresos de capital."
+          ]
         }
       ]
     },
@@ -7744,9 +7901,54 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2002/ley-8262-id48533.md#L121"
           },
-          "excerpts": []
+          "excerpts": [
+            "Creación del Fondo para el Desarrollo de las Micro, Pequeñas y Medianas Empresas. Se crea, en el Banco Popular y de Desarrollo Comunal, el Fondo Especial para el Desarrollo de las Micro, Pequeñas y Medianas Empresas (Fodemipyme), que tendrá como fin contribuir al logro de los objetivos establecidos en esta ley, así como contribuir con los propósitos definidos en los artículos 2 y 34 de la Ley 4351, Ley Orgánica del Banco Popular y de Desarrollo Comunal, del 11 de julio de 1969.",
+            "El objetivo de este fondo será fomentar y fortalecer el desarrollo de los emprendimientos, las micro, pequeñas y medianas empresas registradas ante el Ministerio de Economía, Industria y Comercio (MEIC), de los pequeños y medianos productores agropecuarios ( Pympa ) registrados ante el Ministerio de Agricultura y Ganadería (MAG), y de las organizaciones socioproductivas de la economía social solidaria que cuenten con un proyecto productivo y que se encuentren certificadas ante el Ministerio de Trabajo y Seguridad Social (MTSS); de acuerdo con las políticas públicas dirigidas al fomento de estos sectores, que formulen los ministros en el ámbito de su rectoría. Podrá ejercer todas las funciones, las facultades y los deberes que le corresponden de acuerdo con esta ley, la naturaleza de su finalidad y sus objetivos, incluso las actividades de banca de inversión."
+          ]
         }
       ]
+    },
+    {
+      "id": "ley-8279",
+      "label": "Ley 8279",
+      "number": "8279",
+      "type": "ley",
+      "title": "Sistema Nacional para la Calidad",
+      "aliases": [
+        "Sistema Nacional para la Calidad"
+      ],
+      "enacted": "2002-05-02",
+      "estadoCorte": "derogado",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=48548&param2=140674&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2002/ley-8279-id48548.md"
+      },
+      "origen": false,
+      "articulos": [],
+      "repealEvidence": {
+        "title": "Derogatoria por Ley 10473 · artículo 83",
+        "url": "https://www.micitt.go.cr/sites/default/files/marco_juridico_legal/03.%20Ley%20n.%C2%B0%2010473%20Ley%20del%20Sistema%20Nacional%20para%20la%20Calidad..pdf#page=56"
+      }
+    },
+    {
+      "id": "ley-8292",
+      "label": "Ley 8292",
+      "number": "8292",
+      "type": "ley",
+      "title": "Ley General de Control Interno",
+      "aliases": [
+        "Ley General de Control Interno"
+      ],
+      "enacted": "2002-07-31",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=49185&param2=150686&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2002/ley-8292-id49185.md"
+      },
+      "origen": false,
+      "articulos": []
     },
     {
       "id": "ley-8422",
@@ -7774,7 +7976,10 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2004/ley-8422-id53738.md#L105"
           },
-          "excerpts": []
+          "excerpts": [
+            "— Acceso a la información confidencial . En cumplimiento de las atribuciones asignadas a la Contraloría General de la República, sus funcionarios tendrán la facultad de acceder a toda fuente de información, los registros, los documentos públicos, las declaraciones, los libros de contabilidad y sus anexos, las facturas y los contratos que los sujetos fiscalizados mantengan o posean.",
+            "No obstante, de conformidad con el artículo 24 de la Constitución Política, los únicos documentos de carácter privado que la Contraloría General de la República podrá revisar sin la autorización previa del afectado o de sus representantes, serán los libros de contabilidad y sus anexos, con el único objeto de fiscalizar la correcta utilización de los fondos públicos."
+          ]
         },
         {
           "n": "20",
@@ -7784,9 +7989,30 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2004/ley-8422-id53738.md#L189"
           },
-          "excerpts": []
+          "excerpts": [
+            "— Régimen de donaciones y obsequios . Los obsequios recibidos por un funcionario público como gesto de cortesía o costumbre diplomática, serán considerados bienes propiedad de la Nación, cuando su valor sea superior a un salario base, según la definición del artículo 2º de la Ley Nº 7337, de acuerdo con la valoración prudencial que de ellos realice la Dirección General de Tributación, si se estima necesaria. El destino, registro y uso de estos bienes serán los que determine el Reglamento de esta Ley; al efecto podrá establecerse que estos bienes o el producto de su venta, sean trasladados a organizaciones de beneficencia pública, de salud o de educación, o al patrimonio histórico-cultural, según corresponda. De la aplicación de esta norma se exceptúan las condecoraciones y los premios de carácter honorífico, cultural, académico o científico."
+          ]
         }
       ]
+    },
+    {
+      "id": "ley-8454",
+      "label": "Ley 8454",
+      "number": "8454",
+      "type": "ley",
+      "title": "Ley de Certificados, Firmas Digitales y Documentos Electrónicos",
+      "aliases": [
+        "Ley de Certificados, Firmas Digitales y Documentos Electrónicos"
+      ],
+      "enacted": "2005-08-30",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=55666&param2=143022&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2005/ley-8454-id55666.md"
+      },
+      "origen": false,
+      "articulos": []
     },
     {
       "id": "ley-8488",
@@ -7814,9 +8040,31 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2005/ley-8488-id56178.md#L61"
           },
-          "excerpts": []
+          "excerpts": [
+            "Definiciones . Para efectos de claridad e interpretación de la presente ley, se definen los siguientes conceptos:",
+            "Actividad extraordinaria : Actividad que la Comisión Nacional de Prevención de Riesgos y Atención de Emergencias deberá efectuar frente a un estado de emergencia; para ello se utiliza procedimientos excepcionales, expeditos y simplificados dentro del régimen de administración y disposición de fondos y bienes."
+          ]
         }
       ]
+    },
+    {
+      "id": "ley-8508",
+      "label": "Ley 8508",
+      "number": "8508",
+      "type": "ley",
+      "title": "Código Procesal Contencioso-Administrativo",
+      "aliases": [
+        "Código Procesal Contencioso-Administrativo"
+      ],
+      "enacted": "2006-04-28",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=57436&param2=146091&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2006/ley-8508-id57436.md"
+      },
+      "origen": false,
+      "articulos": []
     },
     {
       "id": "ley-8634",
@@ -7844,9 +8092,64 @@
             "title": "Texto consolidado · LawCodex",
             "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2008/ley-8634-id63047.md#L355"
           },
-          "excerpts": []
+          "excerpts": [
+            "Creación del Fondo Nacional para el Desarrollo",
+            "Se crea el Fondo Nacional para el Desarrollo ( Fonade ), con el propósito de cumplir con los objetivos de esta ley. Los recursos del Fonade se distribuirán bajo los lineamientos y las directrices que emite el Consejo Rector para los beneficiarios de esta ley."
+          ]
         }
       ]
+    },
+    {
+      "id": "ley-8653",
+      "label": "Ley 8653",
+      "number": "8653",
+      "type": "ley",
+      "title": "Ley Reguladora del Mercado de Seguros, incluye reforma integral a la Ley N° 12 del 30 de octubre de 1924",
+      "aliases": [
+        "Ley Reguladora del Mercado de Seguros, incluye reforma integral a la Ley N° 12 del 30 de octubre de 1924"
+      ],
+      "enacted": "2008-07-22",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=63749&param2=128066&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2008/ley-8653-id63749.md"
+      },
+      "origen": false,
+      "articulos": [
+        {
+          "n": "18",
+          "title": "",
+          "status": "vigente",
+          "source": {
+            "title": "Texto consolidado · LawCodex",
+            "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2008/ley-8653-id63749.md#L263"
+          },
+          "excerpts": [
+            "Servicios auxiliares de seguros",
+            "Se entenderá por servicios auxiliares, los que, sin constituir actividades de aseguramiento, reaseguro, retrocesión e intermediación, resulten indispensables para el desarrollo de dichas actividades. Estos servicios incluyen, entre otros, los servicios actuariales, inspección, evaluación y consultoría en gestión de riesgos, el procesamiento de reclamos, la indemnización de siniestros, la reparación de daños incluidos los servicios médicos, los que prestan los talleres y otros que se brindan directamente como prestaciones a los beneficiarios del seguro, el peritaje, los servicios de asistencia que no califiquen como actividad aseguradora o reaseguradora, la inspección y valoración de siniestros y el ajuste de pérdidas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ley-8687",
+      "label": "Ley 8687",
+      "number": "8687",
+      "type": "ley",
+      "title": "Ley de Notificaciones Judiciales",
+      "aliases": [
+        "Ley de Notificaciones Judiciales"
+      ],
+      "enacted": "2008-12-04",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=64786&param2=143667&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2008/ley-8687-id64786.md"
+      },
+      "origen": false,
+      "articulos": []
     },
     {
       "id": "ley-8720",
@@ -7868,6 +8171,111 @@
       "articulos": []
     },
     {
+      "id": "ley-9342",
+      "label": "Ley 9342",
+      "number": "9342",
+      "type": "ley",
+      "title": "Código Procesal Civil",
+      "aliases": [
+        "Código Procesal Civil"
+      ],
+      "enacted": "2016-02-03",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=81360&param2=150778&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2016/ley-9342-id81360.md"
+      },
+      "origen": false,
+      "articulos": []
+    },
+    {
+      "id": "ley-9416",
+      "label": "Ley 9416",
+      "number": "9416",
+      "type": "ley",
+      "title": "Ley para Mejorar la Lucha contra el Fraude Fiscal",
+      "aliases": [
+        "Ley para Mejorar la Lucha contra el Fraude Fiscal"
+      ],
+      "enacted": "2016-12-14",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=83186&param2=106701&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2016/ley-9416-id83186.md"
+      },
+      "origen": false,
+      "articulos": [
+        {
+          "n": "5",
+          "title": "",
+          "status": "vigente",
+          "source": {
+            "title": "Texto consolidado · LawCodex",
+            "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2016/ley-9416-id83186.md#L69"
+          },
+          "excerpts": [
+            "Suministro de información de personas jurídicas y otras estructuras jurídicas",
+            "Las personas jurídicas o estructuras jurídicas domiciliadas en el país, por medio de su representante legal, deberán proporcionar al Banco Central de Costa Rica el registro o la indicación de los accionistas y beneficiarios finales que tengan una participación sustantiva."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ley-9576",
+      "label": "Ley 9576",
+      "number": "9576",
+      "type": "ley",
+      "title": "Ley para el fomento de la competitividad de la PYME mediante el desarrollo de consorcios",
+      "aliases": [
+        "Ley para el fomento de la competitividad de la PYME mediante el desarrollo de consorcios"
+      ],
+      "enacted": "2018-06-22",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=86880&param2=112937&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2018/ley-9576-id86880.md"
+      },
+      "origen": false,
+      "articulos": []
+    },
+    {
+      "id": "ley-9699",
+      "label": "Ley 9699",
+      "number": "9699",
+      "type": "ley",
+      "title": "Responsabilidad de las personas jurídicas sobre cohechos domésticos, soborno transnacional y otros delitos",
+      "aliases": [
+        "Responsabilidad de las personas jurídicas sobre cohechos domésticos, soborno transnacional y otros delitos",
+        "Ley de Responsabilidad de Personas Jurídicas por Cohechos Domésticos, Soborno Trasnacional y Otros"
+      ],
+      "enacted": "2019-06-10",
+      "estadoCorte": "vigente",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=88954&param2=137740&param3=1",
+      "consolidated": {
+        "title": "Texto consolidado · LawCodex",
+        "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2019/ley-9699-id88954.md"
+      },
+      "origen": false,
+      "articulos": [
+        {
+          "n": "11",
+          "title": "",
+          "status": "vigente",
+          "source": {
+            "title": "Texto consolidado · LawCodex",
+            "url": "https://github.com/LawCodex/cr/blob/dc0af49d5bd51fb01977673546d69119b2d54400/leyes/2019/ley-9699-id88954.md#L187"
+          },
+          "excerpts": [
+            "Clases de penas",
+            "Las penas aplicables a las personas jurídicas son las siguientes:"
+          ]
+        }
+      ]
+    },
+    {
       "id": "ley-9736",
       "label": "Ley 9736",
       "number": "9736",
@@ -7885,6 +8293,39 @@
       },
       "origen": false,
       "articulos": []
+    },
+    {
+      "id": "decreto-43305",
+      "label": "Decreto 43305",
+      "number": "43305",
+      "type": "decreto",
+      "origen": false,
+      "articulos": [],
+      "enacted": "2021-10-29",
+      "estadoCorte": "vigente",
+      "title": "Reglamento a la Ley 9736, Fortalecimiento de las Autoridades de Competencia de Costa Rica",
+      "official": "https://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/D/2020-2029/2020-2024/2021/1765E/149DC8.HTML",
+      "consolidated": {
+        "title": "Estado de vigencia · SINALEVI",
+        "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=26481&param2=92463&param3=3&param4=128940"
+      }
+    },
+    {
+      "id": "decreto-33411",
+      "label": "Decreto 33411",
+      "number": "33411",
+      "type": "decreto",
+      "origen": false,
+      "articulos": [],
+      "enacted": "2006-09-27",
+      "estadoCorte": "derogado",
+      "title": "Reglamento a la Ley de Contratación Administrativa",
+      "official": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=58314&param2=133696&param3=2",
+      "derogadaPor": "decreto-43808:327",
+      "repealEvidence": {
+        "title": "Derogatoria expresa · Decreto 43808, artículo 327",
+        "url": "https://www.hacienda.go.cr/docs/ReglamentoaLeyGeneralContratacionPublicaN43808.pdf#page=197"
+      }
     }
   ]
 };

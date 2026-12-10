@@ -9,9 +9,12 @@ El prototipo aplica a contratación pública la auditoría de remisiones y la si
 | Consulta al 13 de octubre de 2026 | Normas indexadas | Artículos indexados | Remisiones detectadas | Con estado documentado |
 | --- | ---: | ---: | ---: | ---: |
 | Muestra inicial | 5 | 11 | 9 | 7 |
-| Corte ampliado | 18 | 487 | 362 | 344 |
+| Corte ampliado inicial | 18 | 487 | 362 | 344 |
+| Corte ampliado con destinos incorporados | 35 | 492 | 358 | 358 |
 
-En el corte ampliado se examinan como origen 456 artículos vigentes con texto disponible, principalmente de la Ley 9986 y del Decreto 43808. El índice también incorpora artículos de otras leyes que aparecen como destino. La cobertura del 95 % mide las remisiones detectadas con un estado documentado en la muestra. Las 18 restantes apuntan a normas fuera del índice.
+En el corte ampliado se examinan como origen 456 artículos vigentes con texto disponible, principalmente de la Ley 9986 y del Decreto 43808. Los destinos de las 18 citas pendientes se incorporaron a partir de 15 leyes y dos decretos. El recuento pasó de 362 a 358 porque se agruparon cuatro menciones que el extractor contaba por separado como una referencia a la ley y otra a su artículo. El 100 % se refiere a los vínculos detectados por el piloto al corte documental.
+
+La cita del artículo 58 del Decreto 43808 a la Ley 8279 figura con destino derogado. La derogación consta en el artículo 83 de la Ley 10473. La mención al Decreto 33411 figura como **Derogación expresa**, porque el artículo 327 del Decreto 43808 es la disposición que lo deroga. [Ley 10473, artículo 83](https://www.micitt.go.cr/sites/default/files/marco_juridico_legal/03.%20Ley%20n.%C2%B0%2010473%20Ley%20del%20Sistema%20Nacional%20para%20la%20Calidad..pdf#page=56) · [Decreto 43808, artículo 327](https://www.hacienda.go.cr/docs/ReglamentoaLeyGeneralContratacionPublicaN43808.pdf#page=197)
 
 ## Recorrido de prueba
 
@@ -39,7 +42,7 @@ El archivo `datos-ampliados.js` se genera a partir de las carpetas archivadas de
 node scripts/preparar-corpus.cjs "ruta/a/leyes/2021/9986" "ruta/a/decretos-ejecutivos/2022/43808" "ruta/a/leyes-complementarias"
 ```
 
-Cada destino complementario conserva un enlace al artículo o a la ficha que lo documenta. La aplicación carga el archivo generado junto con la muestra histórica y funciona localmente.
+Cada destino complementario conserva un enlace al artículo o a la ficha que lo documenta. El generador también registra las fuentes oficiales de los decretos 43305 y 33411. Los destinos a nivel de artículo muestran un fragmento en la ficha de evidencia. La aplicación carga el archivo generado junto con la muestra histórica y funciona localmente.
 
 ## Verificación reproducible
 

@@ -6,9 +6,10 @@
   const listaArticulos = numeral + String.raw`(?:(?:\s*,\s*|\s+(?:y|e)\s+)` + numeral + ")*";
   const articulo = String.raw`\b(?:art[íi]culos?|arts?\.)\s+(` + listaArticulos +
     String.raw`)(?:\s*,?\s*inciso\s+([a-zñ])\))?\s+`;
-  const numeroNorma = String.raw`(?:n(?:úm(?:ero)?\.?|o\.?|\.?\s*[º°])\s*)?(\d{1,6})(?!\d)`;
+  const indicadorNorma = String.raw`(?:n(?:úm(?:ero)?\.?|o\.?|\.?\s*[º°])\s*)?`;
+  const numeroNorma = indicadorNorma + String.raw`(\d{1,6})(?!\d)`;
   const instrumentos = [
-    { tipo: "ley", nombre: String.raw`\bLey(?:\s+\p{L}+(?:\s+\p{L}+){0,11},)?\s+` },
+    { tipo: "ley", nombre: String.raw`\bLey(?:\s+\p{L}+(?:\s+\p{L}+){0,11},(?:\s+Ley)?)?\s+` },
     { tipo: "decreto", nombre: String.raw`\bDecreto(?:\s+Ejecutivo)?\s+` }
   ].map(({ tipo, nombre }) => ({
     tipo,
@@ -111,11 +112,15 @@
   function preparar(corpus) {
     const normas = new Map(corpus.normas.map((norma) => [norma.id, norma]));
     const direcciones = new Map();
-    const alias = corpus.normas.flatMap((norma) => (norma.aliases || []).map((nombre) => ({
-      id: norma.id,
-      pattern: new RegExp(articulo + "(?:de\\s+la\\s+|del\\s+)" +
-        nombre.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\$&") + "(?=[\\s,.;:)]|$)", "giu")
-    })));
+    const alias = corpus.normas.flatMap((norma) => {
+      const identificador = norma.type === "ley"
+        ? "(?:,\\s*Ley\\s+" + indicadorNorma + norma.number + "(?!\\d))?" : "";
+      return (norma.aliases || []).map((nombre) => ({
+        id: norma.id,
+        pattern: new RegExp(articulo + "(?:de\\s+la\\s+|del\\s+)" +
+          nombre.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\$&") + identificador + "(?=[\\s,.;:)]|$)", "giu")
+      }));
+    });
     const referencias = new Map();
     for (const norma of normas.values()) {
       direcciones.set(norma.id, { key: norma.id, norma, article: null, label: norma.label, title: norma.title });
@@ -198,6 +203,8 @@
         const contexto = corpus.contextos.find((c) =>
           c.origin === origen.key && c.target === targetKey && enIntervalo(fecha, c.from, c.until ?? null));
         const resultado = clasificar(estadoDestino.estado, contexto?.type ?? "ninguno");
+        const derogacionExpresa = resultado === "derogado" && normaDestino?.derogadaPor === origen.key &&
+          menciones[0].numero === null;
         const faltaCobertura = resultado === "sin-cobertura"
           ? (!normaDestino ? "norma" : !destino ? "articulo" : "estado") : null;
         const fechas = menciones.filter((m) => m.fecha).map(({ fecha: citada }) => ({
@@ -215,7 +222,8 @@
           id: origen.key + ">" + targetKey, origen, version, targetKey, destino, estadoDestino,
           targetLabel: destino?.label ?? normaCitada +
             (menciones[0].numero ? " · art. " + menciones[0].numero : ""),
-          targetOfficial: normaDestino?.official ?? null, menciones, fechas, resultado, contexto, faltaCobertura
+          targetOfficial: normaDestino?.official ?? null, menciones, fechas, resultado, contexto, faltaCobertura,
+          derogacionExpresa
         });
       }
     }

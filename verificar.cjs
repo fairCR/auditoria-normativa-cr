@@ -62,10 +62,10 @@ console.log("Casos documentales, límites temporales y simulaciones verificados.
 const ampliado = motor.preparar(motor.ampliar(corpus, indice));
 const remisiones = motor.auditar(ampliado, corpus.cutoff);
 const porId = new Map(remisiones.map((f) => [f.id, f]));
-assert.equal(remisiones.length, 362);
+assert.equal(remisiones.length, 358);
 assert.deepEqual(motor.cobertura(ampliado, corpus.cutoff, remisiones), {
-  normas: 18, articulosIndexados: 487, origenes: 456, resueltas: 344,
-  faltantes: { norma: 18, articulo: 0, estado: 0 }
+  normas: 35, articulosIndexados: 492, origenes: 456, resueltas: 358,
+  faltantes: { norma: 0, articulo: 0, estado: 0 }
 });
 assert.throws(() => motor.auditar(ampliado, "2026-10-12"), RangeError);
 assert.equal(porId.get(supletoriedad).resultado, "reconducida");
@@ -77,6 +77,30 @@ for (const n of [99, 100]) {
 }
 assert.equal(porId.get("ley-9986:128>ley-9986:22 bis").resultado, "vigente");
 assert.equal(porId.get("decreto-43808:18>ley-7558:48").resultado, "vigente");
+const pendientesIncorporadas = [
+  "ley-9986:19>ley-8454", "ley-9986:28>ley-9416:5", "ley-9986:28>ley-4755:117",
+  "ley-9986:68>ley-8653:18", "decreto-43808:17>ley-8292", "decreto-43808:17>ley-8508",
+  "decreto-43808:17>ley-9342", "decreto-43808:37>ley-8687", "decreto-43808:58>ley-8279",
+  "decreto-43808:76>ley-6054", "decreto-43808:77>ley-9576", "decreto-43808:78>decreto-43305",
+  "decreto-43808:168>ley-8653:18", "decreto-43808:186>ley-8114:6",
+  "decreto-43808:224>ley-7732", "decreto-43808:288>ley-9699:11",
+  "decreto-43808:306>ley-7337", "decreto-43808:327>decreto-33411"
+];
+for (const id of pendientesIncorporadas) {
+  const fila = porId.get(id);
+  assert.ok(fila && !fila.faltaCobertura && fila.estadoDestino.fuente?.url, "Falta evidencia para " + id);
+}
+const beneficiarios = porId.get("ley-9986:28>ley-9416:5");
+assert.match(beneficiarios.estadoDestino.version.excerpts.join(" "), /beneficiarios finales/);
+const calidad = porId.get("decreto-43808:58>ley-8279");
+assert.equal(calidad.resultado, "derogado");
+assert.equal(calidad.derogacionExpresa, false);
+assert.match(calidad.estadoDestino.fuente.title, /10473/);
+const derogatoria = porId.get("decreto-43808:327>decreto-33411");
+assert.equal(derogatoria.resultado, "derogado");
+assert.equal(derogatoria.derogacionExpresa, true);
+assert.equal(porId.has("decreto-43808:168>ley-8653"), false, "El número de ley es parte de la cita de su artículo");
+assert.equal(porId.has("decreto-43808:247>ley-7428"), false, "Una cita con nombre y número no debe contarse dos veces");
 assert.equal(porId.get("ley-9986:37>ley-10524:4"), undefined, "Una nota editorial no se audita como remisión");
 assert.equal(ampliado.direcciones.get("decreto-43808:69").article.versions[0].status, "derogado");
 assert.equal(remisiones.some((f) => ["ley-9986:134", "ley-9986:135", "decreto-43808:69"].includes(f.origen.key)), false);
@@ -84,7 +108,7 @@ assert.deepEqual(motor.simular(ampliado, corpus.cutoff, "ley-9986:1", remisiones
   "ley-9986:36>ley-9986:1", "ley-9986:128>ley-9986:1",
   "decreto-43808:1>ley-9986:1", "decreto-43808:25>ley-9986:1"
 ]);
-console.log("Cobertura ampliada, citas con bis, exclusión de notas y escenario de mayor volumen verificados.");
+console.log("Destinos incorporados, derogatorias documentadas y remisiones agrupadas verificados.");
 
 if (process.argv.includes("--solo-js")) process.exit(0);
 

@@ -23,6 +23,7 @@
   const etiquetas = {
     vigente: "Destino vigente",
     derogado: "Destino derogado",
+    derogacion: "Derogación expresa",
     "sin-vigencia": "Aún sin vigencia",
     "sin-cobertura": "Sin cobertura",
     excepcion: "Vigencia específica",
@@ -33,6 +34,7 @@
   const diagnosticos = {
     vigente: "La muestra documenta la existencia y vigencia del destino en la fecha seleccionada.",
     derogado: "La muestra registra la derogatoria del destino a esa fecha. Corresponde revisar si existe una salvedad aplicable.",
+    derogacion: "El artículo de origen dispone expresamente la derogación de la norma citada.",
     "sin-vigencia": "La entrada en vigor registrada para el destino es posterior a la fecha seleccionada.",
     excepcion: "La fuente registra una vigencia específica para esta remisión.",
     reconducida: "La cita conserva el número de la ley derogada."
@@ -99,6 +101,7 @@
   }
 
   function etiquetaFila(fila) {
+    if (fila.derogacionExpresa) return "derogacion";
     return fila.resultado === "vigente" && motor.grupo(fila) === "revisar" ? "revisar" : fila.resultado;
   }
 
@@ -153,6 +156,7 @@
     const significados = {
       vigente: "La muestra documenta que el destino existe y está vigente en la fecha consultada.",
       derogado: "La fuente registra una derogatoria. Para interpretar sus efectos, corresponde revisar el contexto del caso.",
+      derogacion: "El artículo que contiene la cita dispone expresamente la derogación de la norma mencionada.",
       "sin-vigencia": "La entrada en vigor registrada para el destino es posterior a la fecha de consulta.",
       excepcion: "Una fuente documenta la vigencia del destino para esa remisión concreta.",
       reconducida: "El texto cita una norma derogada y una fuente indica hacia dónde se dirige la aplicación supletoria.",
@@ -238,6 +242,9 @@
     const notaDestino = estadoDestino.version?.note;
     const alcance = notaDestino ? '<div class="constancia"><h3>Alcance del destino</h3><p>' + html(notaDestino) + '</p></div>' : "";
     const contextoHtml = contexto ? '<div class="constancia"><h3>Contexto documentado</h3><p>' + html(contexto.note) + '</p></div>' : "";
+    const fragmentosDestino = estadoDestino.version?.excerpts ?? [];
+    const textoDestino = fragmentosDestino.length ? '<details class="evidencia-texto"><summary>Ver fragmento del destino</summary>' +
+      fragmentosDestino.slice(0, 2).map((s) => '<blockquote>' + html(s) + '</blockquote>').join("") + '</details>' : "";
     const enlaces = [
       version.source,
       { title: "Fuente oficial del origen · SINALEVI", url: origen.norma.official }
@@ -247,13 +254,15 @@
     if (contexto) enlaces.push(...contexto.sources);
     const unicos = [...new Map(enlaces.map((fuente) => [fuente.url, fuente])).values()];
     const revisada = state.revisadas.has(claveRevision(fila.id));
+    const diagnostico = fila.derogacionExpresa ? diagnosticos.derogacion
+      : coberturaPendiente[fila.faltaCobertura]?.[1] ?? diagnosticos[fila.resultado];
     panel.innerHTML = cabecera +
       '<div class="ruta"><strong>' + html(origen.label) + '</strong><span aria-hidden="true">→</span>' + html(fila.targetLabel) + '</div>' +
       estadoChip(etiquetaFila(fila)) +
-      '<p class="diagnostico">' + html(coberturaPendiente[fila.faltaCobertura]?.[1] ?? diagnosticos[fila.resultado]) + '</p>' +
+      '<p class="diagnostico">' + html(diagnostico) + '</p>' +
       '<div class="evidencia-texto"><h3>Fragmento de origen</h3>' + fragmento(menciones[0]) + otras +
       '<p class="ayuda">' + html(modoCita + "." + inciso) + '</p></div>' +
-      contextoHtml + alcance + fila.fechas.map((f) => evidenciaFecha(f, fila)).join("") +
+      contextoHtml + alcance + textoDestino + fila.fechas.map((f) => evidenciaFecha(f, fila)).join("") +
       '<ul class="referencias">' + unicos.map((f) => '<li>' + enlace(f.title, f.url) + '</li>').join("") + '</ul>' +
       '<div class="revision"><p><strong>' + (revisada ? "Marcada como revisada" : "Revisión local pendiente") + '</strong>' +
       '<span class="ayuda-accion" id="ayuda-revision">' +
@@ -293,9 +302,11 @@
         (revisada ? '<span class="meta-fila">Revisada</span>' : '') + '</td></tr>';
     }).join("");
     $("sin-resultados").hidden = filas.length > 0;
-    $("sin-resultados").textContent = state.resultados.length
-      ? "Sin coincidencias con la búsqueda y el filtro actual."
-      : "La muestra registra cero remisiones de orígenes vigentes en esta fecha.";
+    const coberturaCompleta = state.filtro === "sin-cobertura" && state.resultados.length > 0 &&
+      state.resultados.every((f) => !f.faltaCobertura);
+    $("sin-resultados").textContent = coberturaCompleta ? "Todas las remisiones detectadas en esta consulta tienen un destino documentado."
+      : state.resultados.length ? "Sin coincidencias con la búsqueda y el filtro actual."
+        : "La muestra registra cero remisiones de orígenes vigentes en esta fecha.";
     renderEvidencia(visibles.find((f) => f.id === state.elegida));
   }
 
@@ -414,6 +425,7 @@
       ? motor.simular(modelo, state.fecha, state.objetivo, state.resultados) : null;
     const evidencia = (f) => ({
       id: f.id, origen: f.origen.label, destinoCitado: f.targetLabel, resultado: f.resultado,
+      tipoVinculo: f.derogacionExpresa ? "derogacion-expresa" : "remision",
       estadoDocumentalDestino: f.estadoDestino.estado, causaSinCobertura: f.faltaCobertura,
       versionOrigenDesde: f.version.observada ? null : f.version.from,
       textoOrigenObservadoAlCorte: f.version.observada ? f.version.from : null,
